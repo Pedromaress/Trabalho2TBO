@@ -64,10 +64,9 @@ void tarefa_nuvem(const std::string& texto) {
         std::cout << "  " << palavras[i].palavra << " : " << palavras[i].frequencia << "\n";
     }
 
-    gerar_html_nuvem(palavras, "nuvem.html");
+    gerar_html_nuvem(palavras, "nuvem.html",50);
     std::cout << "Arquivo nuvem.html gerado.\n";
 }
-
 int main() {
     std::string arquivo;
     std::cout << "Digite o nome do arquivo .txt (ex: texto.txt): ";
