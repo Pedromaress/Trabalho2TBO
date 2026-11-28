@@ -1,0 +1,8 @@
+A linguagem C++ e poderosa e rapida.
+Programar em C++ exige atencao aos detalhes.
+O compilador transforma codigo em executavel.
+Algoritmos de busca e ordenacao sao fundamentais.
+KMP busca padroes em tempo linear.
+QuickSort ordena com divide e conquista.
+Nuvem de palavras mostra frequencia visual.
+Estruturas de dados organizam informacao.
