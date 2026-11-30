@@ -8,4 +8,5 @@ add_executable(projeto2
     main.cpp
     kmp.cpp
     nuvem_palavras.cpp
+    mineracao.cpp
 )

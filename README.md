@@ -1,19 +1,22 @@
 # Projeto 2 - Busca e Ordenação
 
-Trabalho da disciplina de Busca e Ordenação (prof. Tadeu Zubaran), feito em C++17. O tema é busca e ordenação em texto. Foram feitas as tarefas 1, 2 e 9 do enunciado:
+Trabalho da disciplina de Busca e Ordenação (prof. Tadeu Zubaran), feito em C++17. O tema é busca e ordenação em texto. Foram feitas as tarefas 1, 2, 7 e 9 do enunciado:
 
 1. **KMP**: busca de uma palavra no texto, mostrando as ocorrências em ordem com linha e coluna.
 2. **Coringa**: o `*` na palavra buscada casa com qualquer caractere.
+7. **Data mining**: acha e-mails, telefones e datas no texto, com linha e coluna.
 9. **Nuvem de palavras**: conta a frequência das palavras de um texto, ordena e gera um HTML em que o tamanho da fonte depende da frequência.
 
-Nenhuma função pronta de busca ou ordenação da linguagem foi usada (nada de `std::sort`, `std::find`, `string::find`, `regex` etc.). O KMP, o tratamento do coringa e o quicksort foram implementados à mão.
+Nenhuma função pronta de busca ou ordenação da linguagem foi usada (nada de `std::sort`, `std::find`, `string::find`, `regex` etc.). O KMP, o tratamento do coringa, a mineração e o quicksort foram implementados à mão.
 
 ## Arquivos
 
 - `main.cpp`: menu no terminal
 - `kmp.h` / `kmp.cpp`: tarefas 1 e 2
 - `nuvem_palavras.h` / `nuvem_palavras.cpp`: tarefa 9
+- `mineracao.h` / `mineracao.cpp`: tarefa 7
 - `texto1.txt`, `texto2.txt`: textos de exemplo
+- `texto_mineracao.txt`: texto de teste para mineração (e-mails, telefones, datas validos e invalidos)
 - `CMakeLists.txt`: build com CMake
 
 ## Como compilar
@@ -21,7 +24,7 @@ Nenhuma função pronta de busca ou ordenação da linguagem foi usada (nada de 
 Com o g++, na pasta do projeto:
 
 ```
-g++ -std=c++17 -O2 main.cpp kmp.cpp nuvem_palavras.cpp -o projeto2
+g++ -std=c++17 -O2 main.cpp kmp.cpp nuvem_palavras.cpp mineracao.cpp -o projeto2
 ```
 
 Ou com o CMake:
@@ -45,6 +48,7 @@ O programa pede o nome do arquivo `.txt` e abre o menu:
 1. Busca KMP
 2. Busca com Coringa (*)
 3. Nuvem de Palavras
+4. Mineracao de Dados
 0. Sair
 ```
 
@@ -87,12 +91,19 @@ A tabela de falha não funciona com o `*` dentro do padrão, porque ele casa com
 
 O texto é percorrido separando as palavras, tudo em minúsculo e sem pontuação. A contagem fica num `unordered_map`, usado só para contar. Depois as palavras vão para um vetor e são ordenadas por frequência (maior primeiro) com um quicksort feito à mão. O HTML mostra as 50 palavras mais frequentes, com fonte de 12px a 72px proporcional à frequência.
 
+### Mineração de dados
+
+O texto é varrido caractere por caractere, uma única vez. Em cada posição tenta reconhecer e-mail (parte local, @, domínio com ponto), telefone (formatos com e sem DDD, exige separador) e data (dd/mm/aaaa ou dd/mm/aa, separador igual, valida dia/mês/ano bissexto). Tudo sem regex, só comparação manual. A varredura linear garante que os resultados já saem em ordem de aparição.
+
 ## Decisões de projeto
 
 - **Pivô do quicksort**: usa o elemento do meio e, quando a frequência empata, desempata por ordem alfabética. Sem isso, com pivô no último elemento, textos com muitas palavras de frequência 1 deixavam o quicksort em O(n²) (300 mil palavras levavam mais de 1 minuto, agora levam menos de 0,1 s).
 - **Acentos**: o texto é lido como UTF-8 e os bytes de letras acentuadas fazem parte da palavra. Letras maiúsculas acentuadas viram minúsculas, então "Não" e "não" contam como a mesma palavra.
 - **Busca**: diferencia maiúsculas de minúsculas e acha a palavra mesmo dentro de outra (`rato` também acha em `ratoeira`).
 - **Nuvem**: não tem filtro de palavras comuns (a, de, e, o), então elas aparecem grandes.
+- **E-mail**: ponto no fim da frase não conta como parte do e-mail (ex.: `joao@empresa.com.` vira `joao@empresa.com`).
+- **Data**: valida dia (1–31), mês (1–12) e ano bissexto para fevereiro.
+- **Telefone**: números soltos sem separador (espaço ou hífen) não são considerados telefone.
 
 ## Testes
 
@@ -103,3 +114,4 @@ O KMP e o coringa foram conferidos contra uma busca ingênua em milhares de test
 - A nuvem lê um arquivo por vez.
 - O coringa `*` casa com exatamente um caractere (não com uma sequência).
 - A busca lê só uma palavra por vez (sem espaços).
+- Telefone com DDD sem espaço depois do `)` (ex.: `(31)98765-4321`) não é reconhecido com o DDD.

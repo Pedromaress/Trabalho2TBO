@@ -5,6 +5,7 @@
 #include <unordered_map>
 #include "kmp.h"
 #include "nuvem_palavras.h"
+#include "mineracao.h"
 
 std::string ler_arquivo(const std::string& caminho) {
     std::ifstream arquivo(caminho);
@@ -67,6 +68,30 @@ void tarefa_nuvem(const std::string& texto) {
     gerar_html_nuvem(palavras, "nuvem.html",50);
     std::cout << "Arquivo nuvem.html gerado.\n";
 }
+
+void tarefa_mineracao(const std::string& texto) {
+    std::vector<Ocorrencia> resultados = minerar_dados(texto);
+
+    int count_email = 0, count_tel = 0, count_data = 0;
+
+    if (resultados.empty()) {
+        std::cout << "Nenhuma ocorrencia encontrada.\n";
+    } else {
+        std::cout << "Encontradas " << resultados.size() << " ocorrencia(s):\n";
+        for (const auto& o : resultados) {
+            std::cout << "  [" << o.tipo << "] " << o.valor
+                      << "  (Linha " << o.pos.linha << ", Coluna " << o.pos.coluna << ")\n";
+            if (o.tipo == "E-mail") ++count_email;
+            else if (o.tipo == "Telefone") ++count_tel;
+            else if (o.tipo == "Data") ++count_data;
+        }
+    }
+
+    std::cout << "\nResumo:\n";
+    std::cout << "  E-mails: " << count_email << "\n";
+    std::cout << "  Telefones: " << count_tel << "\n";
+    std::cout << "  Datas: " << count_data << "\n";
+}
 int main() {
     std::string arquivo;
     std::cout << "Digite o nome do arquivo .txt (ex: texto.txt): ";
@@ -84,6 +109,7 @@ int main() {
         std::cout << "1. Busca KMP\n";
         std::cout << "2. Busca com Coringa (*)\n";
         std::cout << "3. Nuvem de Palavras\n";
+        std::cout << "4. Mineracao de Dados\n";
         std::cout << "0. Sair\n";
         std::cout << "Escolha: ";
         std::cin >> opcao;
@@ -92,6 +118,7 @@ int main() {
             case 1: tarefa_kmp(texto); break;
             case 2: tarefa_coringa(texto); break;
             case 3: tarefa_nuvem(texto); break;
+            case 4: tarefa_mineracao(texto); break;
             case 0: std::cout << "Saindo...\n"; break;
             default: std::cout << "Opcao invalida.\n";
         }

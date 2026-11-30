@@ -1,0 +1,39 @@
+E-mails validos:
+joao.silva@empresa.com.br
+maria@dominio.org
+teste_usuario@sub.dominio.co.uk
+a.b@c.de
+
+Telefones validos:
+(31) 98765-4321
+(31) 3333-4444
+31 98765-4321
+98765-4321
+3333-4444
+(11) 99999-0000
+21 2222-3333
+
+Datas validas:
+15/03/2024
+29-02-2024
+01/01/2000
+31/12/99
+28/02/2023
+
+Casos INVALIDOS (nao devem ser reconhecidos):
+Data mes invalido: 25/13/2024
+Data dia invalido: 32/01/2024
+Data fevereiro 30: 30/02/2023
+Data formato errado: 2024/03/15
+E-mail sem @: joao.silva.empresa.com.br
+E-mail sem dominio: joao@
+E-mail dominio sem ponto: joao@dominio
+E-mail ponto final no dominio: joao@dominio.
+Telefone digitos insuficientes: 123-45
+Telefone so 5 digitos: 12345
+Telefone formato estranho: (31)987654321
+Numero solto 5 digitos: 12345
+Numero solto 8 digitos sem separador: 98765432
+E-mail com espaco: joao @dominio.com
+Data ano 3 digitos: 15/03/202
+Data separador misto: 15/03-2024
